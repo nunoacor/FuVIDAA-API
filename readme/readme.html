@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset='utf-8'>
+
+    <link rel="stylesheet" type="text/css" href="stylesheet.css" media="screen">
+
+    <title>Erste Schritte</title>
+  </head>
+
+<body>
+
+    <div class="container">
+        <div id="header">
+            <h1>Erste Schritte</h1>
+            <h2>Visual C++ for Remote Development</h2>
+        </div>
+    
+    <table>
+    <tr>    
+    <div id="main_content">
+        
+        <td>
+        <div id="lpanel">
+            <h1>Setting up your project for Remote Development</h1>
+
+            <p>With this workload you can author C++ code for remote servers, desktops and devices. You can manage your connections to these machines from within VS. VS will automatically copy and remotely build your sources and can launch your application with the debugger. Our project system supports targeting specific architectures, including ARM.</p>
+            <img src="images\ArchOptions.gif"/>
+            
+            <h1>Connecting to remote machine</h1>
+            <h2>Erforderliche Komponenten</h2>
+            <p>Today we only support building remotely on the target machine. We have dependencies on the presence of some tools. Specifically, we need openssh-server, g++, gdb and gdbserver. Use your favorite package manager to install them, e.g. on Debian based systems: sudo apt-get install openssh-server g++ gdb gdbserver</p>
+            
+            <h2>Erste Verbindung</h2>
+            <p>The first time you target a remote machine you will be prompted for connection information.  This is triggered by building the project.</p>
+            <img src="images\firstconnection.png"/>
+                
+            <h2>Hinzufügen und Entfernen von Verbindungen</h2>
+            <p>Um eine neue Verbindung hinzuzufügen, wechseln Sie zu "Extras" > "Optionen", und suchen Sie nach "Verbindung". Der Verbindungs-Manager befindet sich unter "Plattformübergreifend". Hier können Sie Verbindungen hinzufügen und entfernen.</p>
+            <img src="images\ManageConnections.gif"/>
+            
+            <p>Wenn Sie die von einem Projekt genutzte Verbindung ändern möchten, aktualisieren Sie in den allgemeinen Einstellungen für die Projekteigenschaften die Option für den Remotebuildcomputer.</p>
+            <img src="images\ChangeRemote.gif"/>
+            
+            <h1>Projekteigenschaften</h1>
+            <p>Alle Optionen, die zum Steuern der C++-Kompilierung erforderlich sind, werden auf den Eigenschaftenseiten des Projekts verfügbar gemacht. Wir werden hier auf einige Besonderheiten im Hinblick auf die Funktionsweise für Linux eingehen. Zunächst werden Sie feststellen, dass der Remotestamm in den allgemeinen Einstellungen standardmäßig auf "~/projects/" festgelegt ist und das Remoteprojektverzeichnis mit dem Projektnamen an diesem Speicherort übereinstimmt.</p>
+            <img src="images\OutputTypes.gif"/>
+            
+            <p>Anhand der allgemeinen Einstellungen für das Projekt können Sie erkennen, wie die Ausgabe- und Zwischenverzeichnisse konfiguriert wurden. Außerdem sehen Sie, dass dieses Projekt als Anwendung konfiguriert wurde – aus diesem Grund befindet sich unsere ausführbare Datei unter "bin/x64/Debug/" und trägt den Namen "ConsoleApplication1.out". Beachten Sie, dass als Konfigurationstypen auch statische und dynamische Bibliotheken unterstützt werden.</p>
+            
+            <p>Fügen Sie zusätzliche Bibliotheksabhängigkeiten auf der Eigenschaftenseite "Linker" > "Eingabe" hinzu.</p>
+            <img src="images\linker.png"/>
+            
+            <p>Sie können zusätzliche Befehle an den Debugger übergeben, die vor dem Start ausgeführt werden – um beispielsweise grafische Apps auf dem Linux-Remotecomputer zu starten.</p>
+            <img src="images\debuggerexport.png"/>
+            
+            <p>Sie können außerdem Ereignisse zur Ausführung nach der Kompilierung senden, um das Remoteverhalten zu steuern – wie im vorliegenden Beispiel, bei dem ein GPIO-Pin exportiert wird, bei dessen Verwendung die ausführbare Datei nicht als Superuser ausgeführt werden muss.</p>
+            <img src="images\postbuild.png"/>
+            
+        </div>
+        </td>
+        <td>
+        <div id="rpanel">
+
+            <h1>Ressourcen</h1>
+
+            <p>Sehen Sie sich die Blogseite zu <a href="http://aka.ms/vslinux">VC++ für die Linux-Entwicklung</a> an, auf der wir Sie über Neuerungen auf dem Laufenden halten und ausführlichere Details zur Nutzung bereitstellen.</p>
+            <h1>Senden Sie uns Feedback</h1>
+            <p>Verwenden Sie die Feedbackfunktion in Visual Studio, oder kontaktieren Sie uns über die <a href=" https://developercommunity.visualstudio.com/">Entwicklercommunity</a>.</p>
+        </div>
+        </td>   
+    </div>
+    </tr>
+    </table>
+    </div>
+</body>
+</html>
